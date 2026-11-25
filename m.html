@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+
+  <!-- Teste A/B da agenda (A 80% x M 20%): antes do GTM, troca de página antes de qualquer evento -->
+  <script src="ab.js?v=20261125"></script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MK7SRXJ9');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- dataLayer: pb_calendly_view (view da página de agendamento — funil playbook) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'pb_calendly_view', variante: 'qualificado', funil: 'playbook' });
+  </script>
+
+  <title>Você ganhou um diagnóstico comercial</title>
+  <meta name="description" content="Parabéns por se cadastrar no Diagnóstico de Estruturação Comercial">
+  <meta name="robots" content="all">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <meta property="og:title" content="Parabéns Diagnóstico Comercial">
+  <meta property="og:description" content="Parabéns por se cadastrar no Diagnóstico de Estruturação Comercial">
+  <meta property="og:site_name" content="Full Sales System">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Pre-conecta ao servidor do calendário para reduzir latência -->
+
+  <link rel="stylesheet" href="v-base.css">
+<link rel="stylesheet" href="seletor.css?v=20261111">
+<link rel="stylesheet" href="v-seletor-claro.css">
+<link rel="stylesheet" href="v-m.css">
+</head>
+<body class="v-m">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MK7SRXJ9"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="x-nav">
+  <img src="assets/logo-branco-full-sales.png" alt="Full Sales System" class="x-logo">
+</nav>
+
+<main class="x-main claro" id="agendar">
+  <p class="x-status" role="status"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Playbook enviado para o seu e-mail</p>
+  <h1 class="x-titulo">Parabéns! Você ganhou um <em>diagnóstico comercial</em> com o nosso time.</h1>
+
+  <div class="m-ingresso" aria-live="polite">
+    <div class="m-corpo">
+      <p class="m-rot"><svg class="m-estrela" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/></svg>Ingresso premiado<svg class="m-estrela" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/></svg></p>
+      <p class="m-nome">Diagnóstico Comercial</p>
+      <p class="m-desc">com um consultor do time Full Sales</p>
+      <div class="m-campos">
+        <p class="m-campo" id="m-campo"><small>Horário</small><b id="m-horario">escolha abaixo</b></p>
+      </div>
+    </div>
+    <div class="m-canhoto">
+      <svg class="m-selo" viewBox="0 0 100 100" aria-hidden="true">
+  <path d="M50 3l7 9 11-4 3 11 11 2-2 11 9 7-7 9 4 11-11 3-2 11-11-2-7 9-9-7-11 4-3-11-11-2 2-11-9-7 7-9-4-11 11-3 2-11 11 2z" fill="currentColor"/>
+  <circle cx="50" cy="50" r="31" fill="none" stroke="#fff6d6" stroke-width="2" stroke-dasharray="3 3"/>
+  <path d="m36 51 9 9 19-20" fill="none" stroke="#fff6d6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+      <small>Admite 1</small>
+      <span class="m-incluso">Incluso no seu Playbook</span>
+    </div>
+  </div>
+
+  <div class="x-cartao">
+    <div id="pb-seletor" class="pbs" aria-live="polite"><p class="pbs-sub">Carregando horários…</p></div>
+  </div>
+  <p class="x-confirma"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5 6.2 16A8 8 0 1 1 9 18.6L5 19.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Vamos confirmar o horário pelo WhatsApp.</p>
+</main>
+
+<section class="d-sec" aria-labelledby="d-titulo">
+  <div class="d-in">
+    <p class="d-rot">Depois do diagnóstico</p>
+    <h2 class="d-titulo" id="d-titulo">Resultado de quem fez o diagnóstico comercial e <em>colocou em prática</em></h2>
+    <p class="d-sub">Mensagens reais que recebemos no WhatsApp.</p>
+    <div class="d-carrossel">
+      <button type="button" class="d-seta d-ant" aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="d-trilho" id="d-trilho">
+      <li class="d-card">
+        <p class="d-num">R$ 8,6 milhões</p>
+        <p class="d-txt">vendidos só em agosto. De janeiro a julho tinham sido R$ 8,3 milhões.</p>
+        <button type="button" class="d-print" data-full="assets/depo-fortebens-inteiro.webp" aria-label="Ampliar o print de Alex Petri · Fortebens">
+          <img src="assets/depo-fortebens.webp" alt="Print de WhatsApp: R$ 8,6 milhões vendidos só em agosto. De janeiro a julho tinham sido R$ 8,3 milhões." width="720" height="900" loading="lazy">
+          <span class="d-lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5M11 8v6M8 11h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        </button>
+        <p class="d-quem">Alex Petri · Fortebens</p>
+      </li>
+      <li class="d-card">
+        <p class="d-num">30×</p>
+        <p class="d-txt">o retorno: investiram R$ 55 mil e voltou R$ 1,74 milhão.</p>
+        <button type="button" class="d-print" data-full="assets/depo-30x-inteiro.webp" aria-label="Ampliar o print de Cliente Full Sales">
+          <img src="assets/depo-30x.webp" alt="Print de WhatsApp: 30× o retorno: investiram R$ 55 mil e voltou R$ 1,74 milhão." width="720" height="900" loading="lazy">
+          <span class="d-lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5M11 8v6M8 11h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        </button>
+        <p class="d-quem">Cliente Full Sales</p>
+      </li>
+      <li class="d-card">
+        <p class="d-num">R$ 30 mil → R$ 100 mil</p>
+        <p class="d-txt">de recorrência mensal em 6 meses.</p>
+        <button type="button" class="d-print" data-full="assets/depo-reach-inteiro.webp" aria-label="Ampliar o print de Rafael · Agência Reach">
+          <img src="assets/depo-reach.webp" alt="Print de WhatsApp: R$ 30 mil → R$ 100 mil de recorrência mensal em 6 meses." width="720" height="900" loading="lazy">
+          <span class="d-lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5M11 8v6M8 11h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        </button>
+        <p class="d-quem">Rafael · Agência Reach</p>
+      </li>
+      <li class="d-card">
+        <p class="d-num">67 fechamentos</p>
+        <p class="d-txt">em um mês, com 181 reuniões e R$ 597 mil faturados.</p>
+        <button type="button" class="d-print" data-full="assets/depo-aceleracao-inteiro.webp" aria-label="Ampliar o print de Programa de Aceleração">
+          <img src="assets/depo-aceleracao.webp" alt="Print de WhatsApp: 67 fechamentos em um mês, com 181 reuniões e R$ 597 mil faturados." width="720" height="900" loading="lazy">
+          <span class="d-lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5M11 8v6M8 11h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        </button>
+        <p class="d-quem">Programa de Aceleração</p>
+      </li>
+      <li class="d-card">
+        <p class="d-num">R$ 364 mil</p>
+        <p class="d-txt">no mês, com meta de R$ 300 mil. Primeira meta batida.</p>
+        <button type="button" class="d-print" data-full="assets/depo-vm-inteiro.webp" aria-label="Ampliar o print de Vitor Monteiro · VM">
+          <img src="assets/depo-vm.webp" alt="Print de WhatsApp: R$ 364 mil no mês, com meta de R$ 300 mil. Primeira meta batida." width="720" height="900" loading="lazy">
+          <span class="d-lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5M11 8v6M8 11h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        </button>
+        <p class="d-quem">Vitor Monteiro · VM</p>
+      </li>
+      </ul>
+      <button type="button" class="d-seta d-prox" aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="d-pontos" id="d-pontos"><button type="button" class="d-ponto" aria-label="Depoimento 1"></button><button type="button" class="d-ponto" aria-label="Depoimento 2"></button><button type="button" class="d-ponto" aria-label="Depoimento 3"></button><button type="button" class="d-ponto" aria-label="Depoimento 4"></button><button type="button" class="d-ponto" aria-label="Depoimento 5"></button></div>
+    <a href="#agendar" class="d-voltar">Escolher o horário do meu diagnóstico</a>
+  </div>
+</section>
+
+<dialog class="d-zoom" id="d-zoom" aria-label="Print ampliado">
+  <button type="button" class="d-fechar" id="d-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <img id="d-zoom-img" src="" alt="">
+</dialog>
+
+<script>
+(function () {
+  /* Ingresso: mostra o horario escolhido lendo o texto do botao Confirmar do seletor. So visual. */
+  var alvo = document.getElementById('m-horario'), campo = document.getElementById('m-campo');
+  new MutationObserver(function () {
+    var b = document.querySelector('.pbs-confirmar');
+    var t = b && b.textContent || '';
+    if (t.indexOf('Confirmar: ') === 0 && alvo.textContent !== t.slice(11)) {
+      alvo.textContent = t.slice(11);
+      campo.classList.remove('cheio'); void campo.offsetWidth; campo.classList.add('cheio');
+    }
+  }).observe(document.getElementById('pb-seletor'), { subtree: true, childList: true, characterData: true });
+
+  /* Depoimentos: carrossel com setas e pontos, zoom no print. */
+  var trilho = document.getElementById('d-trilho'), cards = trilho.children, pontos = document.getElementById('d-pontos').children;
+  function atual() {
+    var m = trilho.scrollLeft + trilho.clientWidth / 2, best = 0, dist = 1e9;
+    for (var i = 0; i < cards.length; i++) { var c = cards[i].offsetLeft + cards[i].offsetWidth / 2, d = Math.abs(c - m); if (d < dist) { dist = d; best = i; } }
+    return best;
+  }
+  function vai(i) { i = Math.max(0, Math.min(cards.length - 1, i)); trilho.scrollTo({ left: cards[i].offsetLeft - (trilho.clientWidth - cards[i].offsetWidth) / 2, behavior: 'smooth' }); }
+  function marca() { var a = atual(); for (var i = 0; i < pontos.length; i++) pontos[i].setAttribute('aria-current', i === a ? 'true' : 'false'); }
+  trilho.addEventListener('scroll', function () { window.requestAnimationFrame(marca); }, { passive: true });
+  document.querySelector('.d-ant').onclick = function () { vai(atual() - 1); };
+  document.querySelector('.d-prox').onclick = function () { vai(atual() + 1); };
+  for (var i = 0; i < pontos.length; i++) (function (k) { pontos[k].onclick = function () { vai(k); }; })(i);
+  marca();
+
+  var zoom = document.getElementById('d-zoom'), zimg = document.getElementById('d-zoom-img');
+  trilho.addEventListener('click', function (e) {
+    var b = e.target.closest('.d-print'); if (!b) return;
+    zimg.src = b.getAttribute('data-full'); zimg.alt = b.querySelector('img').alt;
+    if (zoom.showModal) zoom.showModal(); else zoom.setAttribute('open', '');
+  });
+  function fecha() { if (zoom.close) zoom.close(); else zoom.removeAttribute('open'); }
+  document.getElementById('d-fechar').onclick = fecha;
+  zoom.addEventListener('click', function (e) { if (e.target === zoom) fecha(); });
+})();
+</script>
+
+<footer class="site-footer">
+  <p>CNPJ 51.843.626/0001-09</p>
+  <p>
+    <a href="https://fss.fullsalessystem.com/termos-de-uso" target="_blank" rel="noopener">Termos de Uso</a>
+    <span class="footer-sep">|</span>
+    <a href="https://fss.fullsalessystem.com/politicas-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a>
+  </p>
+  <p>© 2026 fullsalessystem.com | Todos os direitos reservados</p>
+</footer>
+
+<script>window.PBS_TEXTO = {"titulo": "Quando podemos te ligar?", "sub": "Escolha o horário do seu diagnóstico (horário de Brasília)."};</script>
+<!-- Page scripts: booking redirect + floating CTA toggle -->
+<script src="script.js?v=20261116" defer></script>
+<script src="seletor.js?v=20261124" defer></script>
+
+</body>
+</html>

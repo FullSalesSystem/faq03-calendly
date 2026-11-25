@@ -1,0 +1,21 @@
+/* Base das versoes claras G a M. Tokens da A (--red, Sora/Inter). */
+*,::after,::before{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#cf0707;--red-dark:#a80505;--gold:#e6ca53;--dark:#111418;--navy:#0a1628;--border:#e4e6ea;--muted:#5a6472;--ok:#1f9d55;--bg2:#f5f6f8}
+body{font-family:Inter,sans-serif;background:#fff;color:var(--dark);line-height:1.55}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none}
+.ico{width:18px;height:18px;flex-shrink:0}
+.x-nav{background:#000;height:52px;display:flex;align-items:center;justify-content:center}
+.x-logo{height:28px;width:auto}
+.x-main{max-width:600px;margin:0 auto;padding:18px 16px 40px}
+.x-status{display:inline-flex;align-items:center;gap:7px;font:600 13.5px Inter,sans-serif;color:var(--ok);background:#eaf7ef;border-radius:999px;padding:6px 12px 6px 8px;margin-bottom:12px}
+.x-titulo{font:800 clamp(22px,5.6vw,30px)/1.22 Sora,sans-serif;letter-spacing:-.2px;margin-bottom:12px}
+.x-titulo em{font-style:normal;color:var(--red)}
+.x-sub{font-size:16px;color:var(--muted);margin-bottom:16px}
+.x-cartao{border:1px solid var(--border);border-radius:18px;box-shadow:0 8px 28px rgba(17,20,24,.08);background:#fff}
+.x-confirma{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted);margin:12px 4px 0}
+.x-confirma .ico{color:var(--ok);margin-top:2px}
+.site-footer{background:#111;color:#888;text-align:center;padding:28px 16px;font-size:13px;line-height:1.8}
+.site-footer a{color:#aaa}
+.footer-sep{margin:0 10px;color:#555}
+@media (min-width:760px){.x-main{padding-top:36px}}

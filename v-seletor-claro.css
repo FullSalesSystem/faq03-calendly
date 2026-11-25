@@ -1,0 +1,12 @@
+/* Seletor nas versoes claras G a M (so visual). */
+.claro .pbs{padding:18px 16px 20px;text-align:left}
+.claro .pbs-titulo{font:800 19px Sora,sans-serif}
+.claro .pbs-sub{margin:4px 0 14px;max-width:none;font-size:14px}
+.claro .pbs-agora{max-width:none;border-radius:999px;min-height:56px;font:800 17px Sora,sans-serif;box-shadow:0 6px 18px rgba(207,7,7,.28)}
+.claro .pbs-ou{text-align:center}
+.claro .pbs-dias{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.claro .pbs-dias::-webkit-scrollbar{display:none}
+.claro .pbs-dia{flex:0 0 auto}
+.claro .pbs-horas{display:grid;grid-template-columns:repeat(4,1fr);max-width:none}
+.claro .pbs-hora{flex:none}
+.claro .pbs-confirmar{max-width:none;border-radius:999px}

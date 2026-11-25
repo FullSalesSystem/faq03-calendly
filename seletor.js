@@ -15,13 +15,17 @@
   var email = pbQuery('email');
   var telefone = pbQuery('phone');
   var escolhido = null;
+  /* Teste A/B (24/11/2026): a versao da pagina pode trocar so os textos do seletor.
+     Envio, payload e redirecionamento nao mudam. */
+  var TX = window.PBS_TEXTO || {};
+  var T_TITULO = TX.titulo || 'Quando podemos te ligar?';
 
   /* Sem o calendario do GHL: o aviso fica na propria caixa. comBotao = deixa tentar de novo. */
   function falha(motivo, texto, comBotao) {
     pbDl('pb_seletor_fallback', { motivo: motivo });
     enviando = false;
     box.textContent = '';
-    box.appendChild(el('h3', 'pbs-titulo', 'Quando podemos te ligar?'));
+    box.appendChild(el('h3', 'pbs-titulo', T_TITULO));
     box.appendChild(el('p', 'pbs-sub', texto));
     if (comBotao) {
       var b = el('button', 'pbs-confirmar', 'Tentar de novo');
@@ -70,14 +74,14 @@
 
   function render(dados) {
     box.textContent = '';
-    box.appendChild(el('h3', 'pbs-titulo', 'Quando podemos te ligar?'));
-    box.appendChild(el('p', 'pbs-sub', 'Escolha o melhor horário. Um consultor do nosso time liga pra você nesse horário (horário de Brasília).'));
+    box.appendChild(el('h3', 'pbs-titulo', T_TITULO));
+    box.appendChild(el('p', 'pbs-sub', TX.sub || 'Escolha o melhor horário. Um consultor do nosso time liga pra você nesse horário (horário de Brasília).'));
     if (dados.agora) {
-      var ja = el('button', 'pbs-agora', 'Pode me ligar agora');
+      var ja = el('button', 'pbs-agora', TX.agora || 'Pode me ligar agora');
       ja.type = 'button';
       ja.onclick = function () { enviar({ agora: true }, ja); };
       box.appendChild(ja);
-      box.appendChild(el('p', 'pbs-ou', 'ou escolha um horário'));
+      box.appendChild(el('p', 'pbs-ou', TX.ou || 'ou escolha um horário'));
     }
     var abas = el('div', 'pbs-dias');
     abas.setAttribute('role', 'tablist');

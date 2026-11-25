@@ -1,0 +1,87 @@
+/* M: Ingresso premiado. Ingresso dourado que se preenche com o horario + depoimentos do WhatsApp. So visual. */
+:root{--ouro1:#6b4c0c;--ouro2:#c9a13a;--ouro3:#f3dc8a;--ouro4:#fff4c7;--tinta:#2a1d03}
+
+/* ---------- ingresso ---------- */
+.m-ingresso{position:relative;display:flex;margin:6px 0 18px;color:var(--tinta);filter:drop-shadow(0 14px 22px rgba(138,100,23,.32)) drop-shadow(0 2px 4px rgba(59,42,6,.18))}
+.m-corpo,.m-canhoto{position:relative;overflow:hidden;background:linear-gradient(118deg,var(--ouro2) 0%,var(--ouro3) 22%,var(--ouro4) 38%,var(--ouro3) 52%,#d8b04a 72%,var(--ouro3) 88%,var(--ouro2) 100%)}
+.m-corpo{flex:1;min-width:0;border-radius:18px 0 0 18px;padding:16px 16px 14px 18px;
+  -webkit-mask:radial-gradient(circle 11px at 100% 0,#0000 98%,#000) top right/100% 51% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) bottom right/100% 51% no-repeat;
+  mask:radial-gradient(circle 11px at 100% 0,#0000 98%,#000) top right/100% 51% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) bottom right/100% 51% no-repeat}
+.m-canhoto{flex:0 0 104px;border-radius:0 18px 18px 0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px 8px;
+  background-position:100% 0;background-size:400% 100%;
+  -webkit-mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) top left/100% 51% no-repeat,radial-gradient(circle 11px at 0 100%,#0000 98%,#000) bottom left/100% 51% no-repeat;
+  mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) top left/100% 51% no-repeat,radial-gradient(circle 11px at 0 100%,#0000 98%,#000) bottom left/100% 51% no-repeat}
+/* picote entre o corpo e o canhoto */
+.m-canhoto::before{content:"";position:absolute;left:0;top:14px;bottom:14px;border-left:2px dashed rgba(59,42,6,.35)}
+/* filete interno e trama fina, como papel de ingresso */
+.m-corpo::before{content:"";position:absolute;inset:7px;border:1.5px solid rgba(59,42,6,.28);border-radius:12px 4px 4px 12px;pointer-events:none}
+.m-corpo>*{position:relative;z-index:1}
+/* brilho que passa pelo ingresso */
+.m-ingresso::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 48%,transparent 60%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:m-brilho 4.5s ease-in-out 1s infinite;mix-blend-mode:soft-light}
+@keyframes m-brilho{0%,55%{background-position:150% 0}100%{background-position:-60% 0}}
+
+.m-rot{display:flex;align-items:center;gap:6px;font:800 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:2.2px;color:var(--ouro1)}
+.m-estrela{width:12px;height:12px;flex-shrink:0}
+.m-nome{font:800 clamp(22px,6.4vw,28px)/1.1 Sora,sans-serif;letter-spacing:-.3px;margin:8px 0 3px;color:var(--tinta)}
+.m-desc{font-size:13.5px;font-weight:700;color:#4a3608;margin-bottom:12px}
+.m-campos{display:flex;gap:12px;border-top:1.5px dashed rgba(59,42,6,.3);padding-top:11px}
+.m-campo{flex:1;min-width:0}
+.m-campo small{display:block;font:700 10.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:1.2px;color:#523b09}
+.m-campo b{display:block;font:800 17px/1.3 Sora,sans-serif;color:#6b5114}
+#m-campo b{font-style:normal}
+.m-campo.cheio b{color:var(--tinta);animation:m-pula .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes m-pula{0%{transform:scale(.8);opacity:.2}100%{transform:scale(1);opacity:1}}
+
+.m-selo{width:54px;height:54px;color:var(--red);filter:drop-shadow(0 3px 5px rgba(120,10,10,.35))}
+.m-canhoto small{font:800 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:1.6px;color:var(--tinta)}
+.m-incluso{font:700 10.5px/1.3 Inter,sans-serif;color:#4a3608;text-align:center;max-width:84px}
+
+/* ---------- depoimentos ---------- */
+.d-sec{background:linear-gradient(180deg,#f7f5ef 0%,#fff 100%);border-top:1px solid #efe9d9;padding:44px 0 52px}
+.d-in{max-width:1080px;margin:0 auto;padding:0 16px;text-align:center}
+.d-rot{display:inline-block;font:800 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:2px;color:var(--ouro1);background:#fbf1cf;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.d-titulo{font:800 clamp(22px,5.4vw,32px)/1.2 Sora,sans-serif;letter-spacing:-.3px;max-width:760px;margin:0 auto 6px;text-wrap:balance}
+.d-titulo em{font-style:normal;color:var(--red);white-space:nowrap}
+.d-sub{color:#3a4250;font-size:15px;margin-bottom:22px}
+
+.d-carrossel{position:relative}
+.d-trilho{list-style:none;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:6px 16px 18px;margin:0 -16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.d-trilho::-webkit-scrollbar{display:none}
+.d-card{flex:0 0 78%;max-width:320px;scroll-snap-align:center;background:#fff;border:1px solid #ece8dc;border-radius:20px;padding:16px 14px 14px;text-align:left;box-shadow:0 10px 26px rgba(17,20,24,.07);display:flex;flex-direction:column}
+.d-num{font:800 22px/1.15 Sora,sans-serif;color:var(--tinta);background:linear-gradient(90deg,var(--ouro1),#b8902c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.d-txt{font-size:14px;line-height:1.45;color:#1f2530;margin:4px 0 12px;min-height:40px}
+.d-print{position:relative;display:block;width:100%;padding:0;border:0;background:#0b141a;border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/5}
+.d-print img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .3s}
+.d-print:hover img{transform:scale(1.03)}
+.d-lupa{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--dark);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.d-lupa svg{width:18px;height:18px}
+.d-quem{font:700 13px Inter,sans-serif;color:#3a4250;margin-top:10px}
+.d-quem::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#25d366;margin-right:7px;vertical-align:1px}
+
+.d-seta{display:none}
+.d-pontos{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.d-ponto{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#d9d3c1;cursor:pointer;transition:width .25s,background .25s}
+.d-ponto[aria-current=true]{width:24px;background:var(--ouro2)}
+.d-voltar{display:inline-block;margin-top:24px;font:700 15px Sora,sans-serif;color:var(--red);border-bottom:2px solid currentColor;padding-bottom:2px}
+
+.d-zoom{border:0;padding:0;background:transparent;max-width:min(92vw,520px);max-height:92vh;margin:auto;overflow:visible}
+.d-zoom::backdrop{background:rgba(8,12,18,.82)}
+.d-zoom img{max-height:88vh;width:auto;max-width:100%;border-radius:14px;display:block;margin:0 auto}
+.d-fechar{position:absolute;top:-14px;right:-6px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--dark);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.d-fechar svg{width:20px;height:20px}
+
+@media (min-width:760px){
+  .d-card{flex:0 0 calc((100% - 28px)/3);max-width:none}
+  .d-trilho{margin:0;padding:6px 2px 18px}
+  .d-seta{display:grid;place-items:center;position:absolute;top:44%;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid #e6e0cf;background:#fff;color:var(--dark);cursor:pointer;box-shadow:0 6px 16px rgba(17,20,24,.12)}
+  .d-seta svg{width:20px;height:20px}
+  .d-ant{left:-22px}.d-prox{right:-22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .m-ingresso::after{animation:none;display:none}
+  .m-campo.cheio b{animation:none}
+  .d-print img{transition:none}
+}
+/* contraste maior nos textos cinza da agenda (pedido de 25/11) */
+.v-m .claro .pbs-sub,.v-m .claro .pbs-ou{color:#3a4250}
+.v-m .x-confirma{color:#3a4250}
