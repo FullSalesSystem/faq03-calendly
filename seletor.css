@@ -15,3 +15,15 @@
 .pbs-hora[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
 .pbs-aviso{min-height:1.4em;margin-top:12px;color:var(--red-dark);font-size:14px;font-weight:600}
 .pbs-agora:focus-visible,.pbs-confirmar:focus-visible,.pbs-dia:focus-visible,.pbs-hora:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pbs-dados{max-width:420px;margin:0 auto;text-align:left}
+.pbs-campo{margin-bottom:14px}
+.pbs-campo label{display:block;margin-bottom:6px;font:700 14px Inter,sans-serif;color:#1a1a1a}
+.pbs-campo input{display:block;width:100%;min-height:50px;padding:12px 14px;border:2px solid #c9c9c9;border-radius:10px;background:#fff;font:500 16px Inter,sans-serif;color:#1a1a1a}
+.pbs-campo input::placeholder{color:#8a8a8a}
+.pbs-campo input:focus{outline:none;border-color:var(--dark);box-shadow:0 0 0 3px rgba(230,202,83,.55)}
+.pbs-campo input[aria-invalid=true]{border-color:var(--red)}
+.pbs-erro{margin-top:4px;color:var(--red-dark);font-size:13px;font-weight:600}
+.pbs-erro:empty{display:none}
+.pbs-dados .pbs-confirmar{margin-top:6px}
+.pbs-trocar{display:block;margin:14px auto 0;border:0;background:none;color:#4a4a4a;font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+.pbs-trocar:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
