@@ -66,7 +66,9 @@ function pbAgendou(origem) {
 
   /* delay p/ tag GTM disparar antes do redirect (antes era síncrono) */
   setTimeout(function () {
-    window.location.href = PB_REDIRECT_URL;
+    /* 30/11/2026: leva so a base do sid (sem dado do lead) para o botao de WhatsApp do SDR no obrigado. */
+    var sidBase = pbQuery('sid').split(':')[0];
+    window.location.href = PB_REDIRECT_URL + (/^[A-Za-z0-9_.-]{8,120}$/.test(sidBase) ? '&sid=' + encodeURIComponent(sidBase) : '');
   }, 300);
 }
 
