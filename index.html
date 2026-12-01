@@ -39,7 +39,7 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="seletor.css?v=20261127">
-  <style>.ligamos-no{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:15px}.ligamos-no::before{content:'';width:8px;height:8px;border-radius:50%;background:#87c61c}</style>
+  <style>.ligamos-no{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:15px}.ligamos-no::before{content:'';width:8px;height:8px;border-radius:50%;background:#87c61c}.tarja{text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important;font-size:15px!important;font-weight:600!important;padding:10px 16px!important;background:#b8001f!important}.tarja-n{font-family:'Sora',sans-serif;font-weight:800;margin-right:6px}h1.headline{font-family:'Sora',sans-serif;font-size:clamp(24px,5.6vw,32px);font-weight:800;color:#fff;line-height:1.2;text-wrap:balance;margin:0 0 10px}.subline{max-width:46ch;margin-left:auto;margin-right:auto;text-wrap:pretty}#agendar .pbs-titulo{display:none}#agendar .pbs{padding-top:22px}@media(max-width:480px){.booking-intro{margin-bottom:18px}.subline{font-size:15px}}</style>
 </head>
 <body>
 
@@ -58,7 +58,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </nav>
 
 <!-- STEP BAR -->
-<div class="tarja" role="status">Passo 3 de 4: Parabéns! O seu Playbook Comercial já está no seu e-mail!</div>
+<div class="tarja" role="status"><span class="tarja-n">Passo 3 de 4</span> Seu Playbook já está no seu e-mail</div>
 
 <!-- ================================================================
      BOOKING SECTION
@@ -66,12 +66,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="section section-dark" id="agendar">
   <div class="container">
     <div class="booking-intro">
-      <p class="eyebrow">Enquanto você espera...</p>
-      <p class="headline">
-        Você quer receber um <strong>plano personalizado</strong> em minutos, para
-        <strong>estruturar o processo comercial</strong> da sua empresa?
-      </p>
-      <p class="subline">É um pré-agendamento: você indica sua preferência e o especialista entra em contato antes, por ligação e WhatsApp, para confirmar. Se o horário não estiver disponível, vocês combinam outro.</p>
+      <h1 class="headline">Qual o melhor horário para <strong>te ligarmos?</strong></h1>
+      <p class="subline">Um especialista monta com você um plano para estruturar o processo comercial da sua empresa. É um pré-agendamento: ele entra em contato antes, por ligação e WhatsApp, para confirmar o horário.</p>
       <p class="ligamos-no" id="ligamos-no" hidden>Vamos ligar no <strong></strong></p>
     </div>
     <div class="booking-widget">
@@ -146,6 +142,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- Page scripts: booking redirect + floating CTA toggle -->
 <script src="script.js?v=20261130b" defer></script>
+<script>window.PBS_TEXTO=window.PBS_TEXTO||{sub:"Horário de Brasília. O especialista confirma com você antes."};</script>
 <script src="seletor.js?v=20261130b" defer></script>
 
 </body>
