@@ -52,7 +52,7 @@ document.addEventListener('visibilitychange', function () {
 });
 
 /* Agendou (calendario do GHL por postMessage ou seletor do CRM): conversao + obrigado-final. */
-function pbAgendou(origem) {
+function pbAgendou(origem, corpo) {
   if (pbBookedFired) return;
   pbBookedFired = true;
 
@@ -68,7 +68,11 @@ function pbAgendou(origem) {
   setTimeout(function () {
     /* 30/11/2026: leva so a base do sid (sem dado do lead) para o botao de WhatsApp do SDR no obrigado. */
     var sidBase = pbQuery('sid').split(':')[0];
-    window.location.href = PB_REDIRECT_URL + (/^[A-Za-z0-9_.-]{8,120}$/.test(sidBase) ? '&sid=' + encodeURIComponent(sidBase) : '');
+    /* 30/11/2026: o obrigado mostra a preferencia de horario (inicio = ISO UTC) ou "ligar agora" (agora=1). */
+    var extra = '';
+    if (corpo && corpo.agora) extra = '&agora=1';
+    else if (corpo && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(corpo.inicio || '')) extra = '&inicio=' + encodeURIComponent(corpo.inicio);
+    window.location.href = PB_REDIRECT_URL + (/^[A-Za-z0-9_.-]{8,120}$/.test(sidBase) ? '&sid=' + encodeURIComponent(sidBase) : '') + extra;
   }, 300);
 }
 
@@ -95,4 +99,15 @@ window.addEventListener('message', function (e) {
       });
     }, { threshold: 0 }).observe(target);
   }
+})();
+
+/* 30/11/2026: confirma o numero que vai receber a ligacao (?phone=+55...). */
+(function () {
+  var el = document.getElementById('ligamos-no');
+  if (!el) return;
+  var d = (pbQuery('phone') || '').replace(/\D/g, '');
+  if (!/^55\d{10,11}$/.test(d)) return;
+  var n = d.slice(2), r = n.slice(2);
+  el.querySelector('strong').textContent = '(' + n.slice(0, 2) + ') ' + r.slice(0, r.length - 4) + '-' + r.slice(-4);
+  el.hidden = false;
 })();

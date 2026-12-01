@@ -62,7 +62,7 @@
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { r: r, j: j }; }); })
       .then(function (x) {
-        if (x.r.ok) return pbAgendou('seletor_crm');
+        if (x.r.ok) return pbAgendou('seletor_crm', corpo);
         if (x.r.status >= 500) return falha('crm_' + x.r.status, FALHA_CRM, true);
         /* 400/429: horario venceu ou muitas tentativas. Mostra a mensagem e recarrega a lista. */
         aviso.textContent = x.j.error || 'Não deu certo. Escolha outro horário.';
